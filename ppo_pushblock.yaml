@@ -1,0 +1,42 @@
+# config/ppo_pushblock.yaml
+# ============================================================
+# Hyper-parameter reference for the PPO PushBlock agent.
+# Values here match the defaults in train.py.
+# Override any of them on the command line, e.g.:
+#   python train.py --lr 1e-4 --total_steps 2000000
+# ============================================================
+
+environment:
+  block_scale: 2.0          # [0.5 – 4.0]
+  dynamic_friction: 0.0     # [0.0 – 1.0]
+  static_friction: 0.0      # [0.0 – 1.0]
+  block_drag: 0.5           # [0.0 – 2000.0]
+  max_steps: 1000           # episode horizon
+
+agent:
+  obs_dim: 70               # 14 rays × 5 features
+  n_actions: 7
+  hidden: 256
+
+ppo:
+  total_steps: 1_000_000
+  n_steps: 2048             # rollout length before update
+  batch_size: 64
+  n_epochs: 10
+  lr: 3e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+
+logging:
+  eval_interval: 10         # evaluate every N updates
+  eval_episodes: 20
+  save_interval: 50         # checkpoint every N updates
+  log_dir: logs
+  ckpt_dir: checkpoints
+
+benchmark:
+  target_mean_reward: 4.5
